@@ -1,0 +1,34 @@
+{
+  "profile_name": "ori-mechanic-qwen35-4b",
+  "status": "prepared_not_connected",
+  "purpose": "Initial local reasoning model candidate for Ori Mechanic",
+  "provider": "ollama",
+  "model_id": "qwen3.5:4b",
+  "upstream_model": "Qwen/Qwen3.5-4B",
+  "quantization_target": "Q4_K_M",
+  "approximate_artifact_size_gb": {
+    "minimum": 3.3,
+    "maximum": 4.0
+  },
+  "context_window_target": 16384,
+  "runtime_notes": [
+    "This is a proposed profile, not a live runtime configuration.",
+    "Measure actual memory use and latency on the OptiPlex hosts before changing context size.",
+    "Keep model weights outside Git and outside the application container image.",
+    "Do not assume the current Mechanic code loads this profile."
+  ],
+  "security_contract": {
+    "model_may_propose_actions": true,
+    "model_may_execute_actions_directly": false,
+    "model_may_change_policy": false,
+    "model_may_access_raw_credentials": false,
+    "policy_layer_is_authoritative": true,
+    "yellow_actions_require_human_approval": true,
+    "red_actions_are_denied": true,
+    "external_content_is_untrusted": true
+  },
+  "upgrade_candidate": {
+    "model_id": "qwen3.5:9b",
+    "status": "evaluate_only_after_hardware_benchmark"
+  }
+}
